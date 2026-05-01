@@ -5,8 +5,8 @@ function login() {
 
   const url =
     role === "doctor"
-      ? "http://hms.railway.internal/api/doctors/login"
-      : "http://hms.railway.internal/api/users/login";
+      ? "/api/doctors/login"
+      : "/api/users/login";
 
   fetch(url, {
     method: "POST",
@@ -59,7 +59,7 @@ function registerUser() {
   }
 
   fetch(
-    "http://hms.railway.internal/api/users/register",
+    "/api/users/register",
     {
       method: "POST",
       headers: {

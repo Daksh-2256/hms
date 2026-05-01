@@ -151,7 +151,7 @@
 
     /* ================= FETCH DASHBOARD DATA ================= */
 
-    fetch(`http://hms.railway.internal/api/dashboard/${user.role}/${user.id}`, {
+    fetch(`/api/dashboard/${user.role}/${user.id}`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
