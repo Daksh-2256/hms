@@ -8,4 +8,4 @@
 // If you are testing locally, you can change this to 'http://localhost:5001'
 // ==========================================
 
-window.API_BASE_URL = 'https://hospital-management-system-production-9372.up.railway.app'; 
+window.API_BASE_URL = 'http://hms.railway.internal'; 
