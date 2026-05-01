@@ -209,6 +209,7 @@
       }
     }
   </style>
+    <script src="js/config.js"></script>
   </head>
 
   <body>
@@ -356,7 +357,7 @@
 
         <!-- GOOGLE REGISTER -->
         <a
-          href="/api/auth/google"
+          href=window.API_BASE_URL + "/api/auth/google"
           class="google-btn"
         >
           <img
@@ -471,7 +472,7 @@
           try {
             // start registration and send OTP
             const res = await fetch(
-              "/api/users/register-init",
+              window.API_BASE_URL + "/api/users/register-init",
               {
                 method: "POST",
                 headers: {
@@ -516,7 +517,7 @@
 
           try {
             const res = await fetch(
-              "/api/users/verify-otp",
+              window.API_BASE_URL + "/api/users/verify-otp",
               {
                 method: "POST",
                 headers: {
@@ -574,7 +575,7 @@
 
           try {
             const res = await fetch(
-              "/api/users/resend-otp",
+              window.API_BASE_URL + "/api/users/resend-otp",
               {
                 method: "POST",
                 headers: {

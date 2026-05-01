@@ -7,8 +7,8 @@ if (!userId || !role) {
 
 const url =
   role === "doctor"
-    ? `/api/dashboard/doctor/${userId}`
-    : `/api/dashboard/patient/${userId}`;
+    ? `${window.API_BASE_URL}/api/dashboard/doctor/${userId}`
+    : `${window.API_BASE_URL}/api/dashboard/patient/${userId}`;
 
 fetch(url)
   .then(res => res.json())

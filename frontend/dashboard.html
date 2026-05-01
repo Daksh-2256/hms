@@ -91,7 +91,8 @@
       }
     }
   </style>
-</head>
+  <script src="js/config.js"></script>
+  </head>
 
 <body>
 
@@ -151,7 +152,7 @@
 
     /* ================= FETCH DASHBOARD DATA ================= */
 
-    fetch(`/api/dashboard/${user.role}/${user.id}`, {
+    fetch(`${window.API_BASE_URL}/api/dashboard/${user.role}/${user.id}`, {
       headers: {
         Authorization: `Bearer ${token}`
       }

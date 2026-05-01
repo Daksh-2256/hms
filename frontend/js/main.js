@@ -5,8 +5,8 @@ function login() {
 
   const url =
     role === "doctor"
-      ? "/api/doctors/login"
-      : "/api/users/login";
+      ? window.API_BASE_URL + "/api/doctors/login"
+      : window.API_BASE_URL + "/api/users/login";
 
   fetch(url, {
     method: "POST",
@@ -59,7 +59,7 @@ function registerUser() {
   }
 
   fetch(
-    "/api/users/register",
+    window.API_BASE_URL + "/api/users/register",
     {
       method: "POST",
       headers: {

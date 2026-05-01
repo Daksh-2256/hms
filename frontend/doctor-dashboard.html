@@ -1729,7 +1729,8 @@
       }
     }
   </style>
-</head>
+  <script src="js/config.js"></script>
+  </head>
 
 <body>
   <div class="overlay"></div>
@@ -2961,7 +2962,7 @@
       // 🔄 Real-time logic update: Re-verify counts and labels
       (async () => {
         try {
-          const res = await fetch(API + '/api/doctor/appointments', { headers: { Authorization: 'Bearer ' + token } });
+          const res = await fetch(API + window.API_BASE_URL + '/api/doctor/appointments', { headers: { Authorization: 'Bearer ' + token } });
           if (!res.ok) return;
           const all = await res.json();
 
@@ -3022,7 +3023,7 @@
             progressSection.style.display = 'none';
             resultBox.innerHTML = '<span style="color:#64748b">Loading feedback...</span>';
 
-            const prescRes = await fetch(API + '/api/prescriptions', { headers: { Authorization: 'Bearer ' + token } });
+            const prescRes = await fetch(API + window.API_BASE_URL + '/api/prescriptions', { headers: { Authorization: 'Bearer ' + token } });
             if (prescRes.ok) {
               const allP = await prescRes.json();
               const patientPrescs = allP.filter(pr => pr.patientId === patientId && pr.progressFeedback && pr.progressFeedback.status)
@@ -3135,7 +3136,7 @@
         // Fetch visit history from appointments
         const patientId = this.dataset.patientId;
         try {
-          const res = await fetch(API + '/api/doctor/appointments', {
+          const res = await fetch(API + window.API_BASE_URL + '/api/doctor/appointments', {
             headers: { Authorization: 'Bearer ' + token }
           });
           if (res.ok) {
@@ -3210,14 +3211,14 @@
 
     async function loadDashboard() {
       try {
-        const r = await fetch(API + "/api/dashboard/doctor", { headers: { Authorization: "Bearer " + token } });
+        const r = await fetch(API + window.API_BASE_URL + "/api/dashboard/doctor", { headers: { Authorization: "Bearer " + token } });
         if (r.ok) {
           const d = await r.json();
           animate(todayAppts, d.todayAppointments || 0);
           animate(lowStock, d.lowStock || 0);
         }
 
-        const pRes = await fetch(API + "/api/doctors/patients", { headers: { Authorization: "Bearer " + token } });
+        const pRes = await fetch(API + window.API_BASE_URL + "/api/doctors/patients", { headers: { Authorization: "Bearer " + token } });
         if (pRes.ok) {
           const pList = await pRes.json();
           animate(totalPatients, pList.length);
@@ -3332,13 +3333,13 @@
       }
 
       try {
-        const r = await fetch(API + "/api/doctors/patients", { headers: { Authorization: "Bearer " + token } });
+        const r = await fetch(API + window.API_BASE_URL + "/api/doctors/patients", { headers: { Authorization: "Bearer " + token } });
         if (!r.ok) throw new Error("API Error");
         let patients = await r.json();
 
         // Fetch appointments to enrich patient data with last appointment info
         try {
-          const apptRes = await fetch(API + "/api/doctor/appointments", {
+          const apptRes = await fetch(API + window.API_BASE_URL + "/api/doctor/appointments", {
             headers: { Authorization: "Bearer " + token }
           });
           if (apptRes.ok) {
@@ -3569,7 +3570,7 @@
       }
 
       try {
-        let url = API + "/api/prescriptions";
+        let url = API + window.API_BASE_URL + "/api/prescriptions";
         let method = 'POST';
         if (mode === 'edit' && editId) {
           url += "/" + editId;
@@ -4090,7 +4091,7 @@
 
       msg.innerText = "Booking...";
       try {
-        const res = await fetch(API + '/api/appointments', {
+        const res = await fetch(API + window.API_BASE_URL + '/api/appointments', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
           body: JSON.stringify({ patientId: currentPatientId, date, time: selectedTimeSlot, status: 'Approved' })
@@ -4176,7 +4177,7 @@
       container.innerHTML = '<div style="text-align:center;padding:60px;color:#888;font-size:14px;letter-spacing:0.5px;">Loading records...</div>';
 
       try {
-        const r = await fetch(API + "/api/prescriptions", { headers: { Authorization: "Bearer " + token } });
+        const r = await fetch(API + window.API_BASE_URL + "/api/prescriptions", { headers: { Authorization: "Bearer " + token } });
         if (!r.ok) throw new Error("Failed");
         const data = await r.json();
 
@@ -4651,7 +4652,7 @@
 
     async function loadStock(isPolling = false) {
       try {
-        const res = await fetch(API + "/api/medicines?_t=" + Date.now(), {
+        const res = await fetch(API + window.API_BASE_URL + "/api/medicines?_t=" + Date.now(), {
           headers: { Authorization: "Bearer " + token }
         });
         if (!res.ok) return;
@@ -4964,7 +4965,7 @@
     show('overview');
     async function sendActivationEmail(email) {
       try {
-        const res = await fetch(API + '/api/users/resend-activation', {
+        const res = await fetch(API + window.API_BASE_URL + '/api/users/resend-activation', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
           body: JSON.stringify({ email })
@@ -5063,7 +5064,7 @@
       };
 
       try {
-        const res = await fetch(API + '/api/users/invite', {
+        const res = await fetch(API + window.API_BASE_URL + '/api/users/invite', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
           body: JSON.stringify(data)
